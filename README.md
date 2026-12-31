@@ -1,22 +1,27 @@
-# Aperture Download Companion
+# Aperture
 
-Prebuilt native messaging companion binaries, checksums, and setup instructions for the **Aperture** YouTube browser extension.
+Official public hub for the **Aperture** YouTube browser extension — hosting the [User Guide & Benchmarks](https://6h4n3m.github.io/Aperture-YT/), issue tracker, and prebuilt **Download Companion** binaries.
+
+## User Guide & Support
+
+- **User Guide & Benchmarks:** [6h4n3m.github.io/Aperture-YT](https://6h4n3m.github.io/Aperture-YT/)
+- **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/6h4n3m/Aperture-YT/issues)
+
+## Optional Download Companion
 
 The Download Companion is an **optional** lightweight binary (~750 KB) that bridges Aperture's **Download** popover on Watch and Shorts pages to your local [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) and [`ffmpeg`](https://ffmpeg.org/) installations over standard browser Native Messaging (`stdin`/`stdout`, no open network ports, no telemetry).
 
-## Download
-
-Grab the latest build for your platform from the [Releases](https://github.com/6h4n3m/Aperture-Companion/releases/latest) page:
+Grab the latest build for your platform from the [Releases](https://github.com/6h4n3m/Aperture-YT/releases/latest) page:
 
 | Platform | Architecture | Archive |
 | --- | --- | --- |
-| Linux | x86_64 (`amd64`) | [`aperture-companion-linux-amd64.tar.gz`](https://github.com/6h4n3m/Aperture-Companion/releases/latest/download/aperture-companion-linux-amd64.tar.gz) |
-| Linux | ARM64 (`arm64`) | [`aperture-companion-linux-arm64.tar.gz`](https://github.com/6h4n3m/Aperture-Companion/releases/latest/download/aperture-companion-linux-arm64.tar.gz) |
-| macOS | Apple Silicon (`arm64`) | [`aperture-companion-macos-arm64.tar.gz`](https://github.com/6h4n3m/Aperture-Companion/releases/latest/download/aperture-companion-macos-arm64.tar.gz) |
-| macOS | Intel (`amd64`) | [`aperture-companion-macos-amd64.tar.gz`](https://github.com/6h4n3m/Aperture-Companion/releases/latest/download/aperture-companion-macos-amd64.tar.gz) |
-| Windows | x64 (`amd64`) | [`aperture-companion-windows-amd64.zip`](https://github.com/6h4n3m/Aperture-Companion/releases/latest/download/aperture-companion-windows-amd64.zip) |
+| Linux | x86_64 (`amd64`) | [`aperture-companion-linux-amd64.tar.gz`](https://github.com/6h4n3m/Aperture-YT/releases/latest/download/aperture-companion-linux-amd64.tar.gz) |
+| Linux | ARM64 (`arm64`) | [`aperture-companion-linux-arm64.tar.gz`](https://github.com/6h4n3m/Aperture-YT/releases/latest/download/aperture-companion-linux-arm64.tar.gz) |
+| macOS | Apple Silicon (`arm64`) | [`aperture-companion-macos-arm64.tar.gz`](https://github.com/6h4n3m/Aperture-YT/releases/latest/download/aperture-companion-macos-arm64.tar.gz) |
+| macOS | Intel (`amd64`) | [`aperture-companion-macos-amd64.tar.gz`](https://github.com/6h4n3m/Aperture-YT/releases/latest/download/aperture-companion-macos-amd64.tar.gz) |
+| Windows | x64 (`amd64`) | [`aperture-companion-windows-amd64.zip`](https://github.com/6h4n3m/Aperture-YT/releases/latest/download/aperture-companion-windows-amd64.zip) |
 
-Verify integrity against [`SHA256SUMS.txt`](https://github.com/6h4n3m/Aperture-Companion/releases/latest/download/SHA256SUMS.txt).
+Verify integrity against [`SHA256SUMS.txt`](https://github.com/6h4n3m/Aperture-YT/releases/latest/download/SHA256SUMS.txt).
 
 ## Setup
 

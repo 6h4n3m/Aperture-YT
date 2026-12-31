@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Changelog — Aperture</title>
+		<meta name="description" content="Release history for the Aperture YouTube extension and Download Companion." />
+		<link rel="icon" type="image/svg+xml" href="assets/aperture.svg" />
+		<link rel="icon" type="image/png" sizes="32x32" href="assets/icon32.png" />
+		<script>
+			(function () {
+				try {
+					var m = localStorage.getItem('aperture-docs-theme') || 'system';
+					var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+					document.documentElement.dataset.theme = m === 'system' ? (light ? 'light' : 'dark') : m;
+					if (/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) {
+						document.documentElement.dataset.os = 'mac';
+					}
+				} catch (e) {}
+			})();
+		</script>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="brand" href="index.html">
+					<img src="assets/aperture.svg" alt="Aperture logo" />
+					<span>Aperture</span>
+				</a>
+				<nav class="nav" aria-label="Primary sections">
+					<a href="index.html#features">Features</a>
+					<a href="index.html#speed">Speed</a>
+					<a href="index.html#shortcuts">Shortcuts</a>
+					<a href="index.html#downloads">Downloads</a>
+					<a href="index.html#privacy">Privacy &amp; FAQ</a>
+					<a href="changelog.html">Changelog</a>
+				</nav>
+				<div class="topbar-actions">
+					<button class="theme-btn" id="theme-toggle" type="button" aria-label="Cycle site theme">
+						<span aria-hidden="true">◐</span>
+						<span id="theme-label">System</span>
+					</button>
+					<a
+						class="btn btn-surface btn-sm"
+						href="https://github.com/6h4n3m/Aperture-YT/issues"
+						target="_blank"
+						rel="noopener"
+					>
+						Support
+					</a>
+				</div>
+			</div>
+		</header>
+
+		<main>
+			<section class="hero" style="padding-bottom: 32px">
+				<div class="container">
+					<span class="eyebrow">Release Notes</span>
+					<h1>Changelog</h1>
+					<p class="lead">
+						Updates for both the <strong>Aperture</strong> browser extension and the optional
+						<strong>Download Companion</strong>.
+					</p>
+					<div class="btn-row">
+						<a class="btn btn-surface btn-sm" href="#extension">Extension (v0.19.1)</a>
+						<a class="btn btn-surface btn-sm" href="#companion">Download Companion (v0.1.2)</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="extension">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">Browser Extension</span>
+							<h2>Aperture Extension</h2>
+						</div>
+					</div>
+
+					<article class="release-card">
+						<div class="release-head">
+							<h3>v0.19.1 <span class="ver-pill" style="margin-left: 8px">Latest</span></h3>
+							<span class="release-date">December 2026</span>
+						</div>
+						<ul>
+							<li>Polished video player edge framing, non-16:9 cinema backdrop, and upcoming premiere cards &amp; overlays.</li>
+							<li>Added full Firefox scrollbar, range slider, font smoothing, and modal lifecycle parity.</li>
+							<li>Replaced all remaining browser-native hover tooltips with Aperture tooltips and improved disabled-state hints.</li>
+							<li>Added 1-click platform download links inside the in-app Companion Setup page.</li>
+						</ul>
+					</article>
+
+					<article class="release-card">
+						<div class="release-head">
+							<h3>v0.19.0</h3>
+							<span class="release-date">December 2026</span>
+						</div>
+						<ul>
+							<li>Full playlist management: create, rename, edit privacy, save to library, queue-to-playlist, and collaborate links.</li>
+							<li>Added drag-handle reordering on owned playlists, unavailable video toggle, and a Watch Later watched-video cleanup dialog.</li>
+						</ul>
+					</article>
+
+					<article class="release-card">
+						<div class="release-head">
+							<h3>v0.18.0</h3>
+							<span class="release-date">December 2026</span>
+						</div>
+						<ul>
+							<li>Added dedicated Subscriptions Manager (<code>/feed/channels</code>) with search, tier filters, and notification bell controls.</li>
+							<li>Added in-app Google Account Switcher and notification hide / channel opt-out actions.</li>
+						</ul>
+					</article>
+
+					<article class="release-card">
+						<div class="release-head">
+							<h3>v0.17.0</h3>
+							<span class="release-date">December 2026</span>
+						</div>
+						<ul>
+							<li>Added Watch History search, pause/resume toggle, and clear-all confirmation.</li>
+							<li>Moved Search Filters into a clean popover with active filter pills and subtitle grouping improvements.</li>
+						</ul>
+					</article>
+				</div>
+			</section>
+
+			<section class="section" id="companion">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">Optional Local Helper</span>
+							<h2>Download Companion</h2>
+						</div>
+						<a
+							class="btn btn-surface btn-sm"
+							href="https://github.com/6h4n3m/Aperture-YT/releases/latest"
+							target="_blank"
+							rel="noopener"
+						>
+							All Releases ↗
+						</a>
+					</div>
+
+					<article class="release-card">
+						<div class="release-head">
+							<h3>v0.1.2 <span class="ver-pill" style="margin-left: 8px">Latest</span></h3>
+							<span class="release-date">December 2026</span>
+						</div>
+						<ul>
+							<li>Added native Windows installer support (writes user-level registry entries automatically — no admin rights needed).</li>
+							<li>Shipped official prebuilt binaries for Windows (x64), macOS (Apple Silicon &amp; Intel), and Linux (x64 &amp; ARM64) with SHA-256 checksums.</li>
+							<li>Bridges Aperture's Watch &amp; Shorts Download popover directly to local <code>yt-dlp</code> and <code>FFmpeg</code> over standard browser Native Messaging.</li>
+						</ul>
+					</article>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<div class="container footer-inner">
+				<div>Copyright &copy; 2026 Ahmed Ghanem. All Rights Reserved.</div>
+				<div class="footer-links">
+					<a href="index.html">Home</a>
+					<a href="https://github.com/6h4n3m/Aperture-YT" target="_blank" rel="noopener">GitHub</a>
+					<a href="https://github.com/6h4n3m/Aperture-YT/releases/latest" target="_blank" rel="noopener"
+						>Companion Releases</a
+					>
+					<a href="https://github.com/6h4n3m/Aperture-YT/issues" target="_blank" rel="noopener">Report an Issue</a>
+					<a href="https://github.com/6h4n3m/Aperture-YT/blob/master/EULA.md" target="_blank" rel="noopener">EULA</a>
+				</div>
+			</div>
+		</footer>
+
+		<script src="site.js"></script>
+	</body>
+</html>

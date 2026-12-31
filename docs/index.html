@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Aperture — A Faster, Cleaner YouTube for Desktop</title>
+		<meta
+			name="description"
+			content="Aperture replaces YouTube's slow, heavyweight interface with a fast widescreen desktop experience and custom lightweight player controls — while keeping your Google account, playlists, and native YouTube playback."
+		/>
+		<link rel="icon" type="image/svg+xml" href="assets/aperture.svg" />
+		<link rel="icon" type="image/png" sizes="32x32" href="assets/icon32.png" />
+		<script>
+			(function () {
+				try {
+					var m = localStorage.getItem('aperture-docs-theme') || 'system';
+					var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+					document.documentElement.dataset.theme = m === 'system' ? (light ? 'light' : 'dark') : m;
+					if (/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) {
+						document.documentElement.dataset.os = 'mac';
+					}
+				} catch (e) {}
+			})();
+		</script>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="brand" href="#top">
+					<img src="assets/aperture.svg" alt="Aperture logo" />
+					<span>Aperture</span>
+				</a>
+				<nav class="nav" aria-label="Primary sections">
+					<a href="#features">Features</a>
+					<a href="#speed">Speed</a>
+					<a href="#shortcuts">Shortcuts</a>
+					<a href="#downloads">Downloads</a>
+					<a href="#privacy">Privacy &amp; FAQ</a>
+					<a href="changelog.html">Changelog</a>
+				</nav>
+				<div class="topbar-actions">
+					<button class="theme-btn" id="theme-toggle" type="button" aria-label="Cycle site theme">
+						<span aria-hidden="true">◐</span>
+						<span id="theme-label">System</span>
+					</button>
+					<a
+						class="btn btn-surface btn-sm"
+						href="https://github.com/6h4n3m/Aperture-YT/issues"
+						target="_blank"
+						rel="noopener"
+					>
+						Support
+					</a>
+				</div>
+			</div>
+		</header>
+
+		<main id="top">
+			<!-- HERO -->
+			<section class="hero">
+				<div class="container">
+					<div class="hero-header">
+						<div>
+							<h1>A faster, cleaner YouTube for desktop.</h1>
+							<p class="lead">
+								Aperture blocks YouTube's heavy legacy web framework and draws a crisp, widescreen desktop interface
+								with its own lightweight player controls — while keeping your Google account, personalized feeds, and
+								native YouTube video playback.
+							</p>
+							<div class="btn-row">
+								<a class="btn btn-primary" href="#features">Explore Features</a>
+								<a class="btn btn-surface" href="#speed">See Speed Tests</a>
+								<a class="btn btn-surface" href="#downloads">Download Companion</a>
+							</div>
+						</div>
+
+						<div class="hero-stats" aria-label="Key improvements over default YouTube">
+							<div class="stat-pill">
+								<div class="stat-val">4.1×</div>
+								<div class="stat-label">Faster Video Pages</div>
+								<div class="stat-sub">1.2 s vs. 5.0 s ready</div>
+							</div>
+							<div class="stat-pill">
+								<div class="stat-val">−65%</div>
+								<div class="stat-label">Less Tab Memory</div>
+								<div class="stat-sub">189 MB vs. 534 MB (5 tabs)</div>
+							</div>
+							<div class="stat-pill">
+								<div class="stat-val">Zero</div>
+								<div class="stat-label">Tracking or Ads</div>
+								<div class="stat-sub">Talks only to YouTube</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="hero-preview">
+						<div class="preview-bar">
+							<span class="preview-caption" id="hero-preview-caption">
+								Video page with vertical Chapters timeline and custom player bar (Dark Theme)
+							</span>
+							<div class="seg-group" role="group" aria-label="Switch preview screenshot">
+								<button
+									class="seg-btn"
+									type="button"
+									aria-pressed="true"
+									data-hero-src="screenshots/watch-dark.png"
+									data-hero-alt="Aperture video page in Dark theme with Chapters timeline"
+									data-hero-caption="Video page with vertical Chapters timeline and custom player bar (Dark Theme)"
+								>
+									Video (Dark)
+								</button>
+								<button
+									class="seg-btn"
+									type="button"
+									aria-pressed="false"
+									data-hero-src="screenshots/watch-light.png"
+									data-hero-alt="Aperture video page in Light theme with Comments"
+									data-hero-caption="Video page with side-by-side Comments in warm Light Theme"
+								>
+									Video (Light)
+								</button>
+								<button
+									class="seg-btn"
+									type="button"
+									aria-pressed="false"
+									data-hero-src="screenshots/home-dark.png"
+									data-hero-alt="Aperture Home feed in Dark theme"
+									data-hero-caption="Widescreen Home feed with topic chips and density controls"
+								>
+									Home Feed
+								</button>
+								<button
+									class="seg-btn"
+									type="button"
+									aria-pressed="false"
+									data-hero-src="screenshots/shorts-dark.png"
+									data-hero-alt="Aperture Shorts filmstrip in Dark theme"
+									data-hero-caption="Desktop Shorts filmstrip with full scrubbing bar and side comments"
+								>
+									Shorts
+								</button>
+							</div>
+						</div>
+						<div class="hero-frame">
+							<img
+								id="hero-preview-img"
+								src="screenshots/watch-dark.png"
+								alt="Aperture video page in Dark theme with Chapters timeline"
+								width="1920"
+								height="1080"
+							/>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- FEATURES & SCREENSHOTS -->
+			<section class="section" id="features">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">Built for Desktop</span>
+							<h2>Everything You Use on YouTube, Without the Clutter</h2>
+							<p class="section-desc">
+								Click any screenshot to view it full-size. Works with Firefox 142+ and Chromium browsers (Chrome, Brave,
+								Edge).
+							</p>
+						</div>
+					</div>
+
+					<div class="shots-grid">
+						<button
+							class="shot-card"
+							type="button"
+							data-lightbox-src="screenshots/watch-dark.png"
+							data-lightbox-title="Video Page — Split Sidebar &amp; Chapters Timeline (Dark)"
+						>
+							<div class="shot-thumb">
+								<img src="screenshots/watch-dark.png" alt="Video page in Dark theme" loading="lazy" />
+							</div>
+							<div class="shot-meta">
+								<div class="shot-title">Split Video Layout &amp; Chapters</div>
+								<div class="shot-sub">
+									Browse Up Next, Comments, or searchable Chapters beside the video — plus Theater mode and custom
+									captions.
+								</div>
+							</div>
+						</button>
+
+						<button
+							class="shot-card"
+							type="button"
+							data-lightbox-src="screenshots/watch-light.png"
+							data-lightbox-title="Video Page — Warm Light Theme &amp; Comments"
+						>
+							<div class="shot-thumb">
+								<img src="screenshots/watch-light.png" alt="Video page in Light theme" loading="lazy" />
+							</div>
+							<div class="shot-meta">
+								<div class="shot-title">Lightweight Player &amp; Full Comments</div>
+								<div class="shot-sub">
+									Aperture's custom player controls sit cleanly over native YouTube playback — so 4K60, Premium high
+									bitrate, likes, replies, and comment translation work seamlessly.
+								</div>
+							</div>
+						</button>
+
+						<button
+							class="shot-card"
+							type="button"
+							data-lightbox-src="screenshots/home-dark.png"
+							data-lightbox-title="Home Feed — Widescreen Grid (Dark)"
+						>
+							<div class="shot-thumb">
+								<img src="screenshots/home-dark.png" alt="Home feed in Dark theme" loading="lazy" />
+							</div>
+							<div class="shot-meta">
+								<div class="shot-title">Widescreen Feeds &amp; Live Previews</div>
+								<div class="shot-sub">
+									Switch between 4-column and 5-column grids, hide Shorts with one toggle, and queue videos on hover.
+								</div>
+							</div>
+						</button>
+
+						<button
+							class="shot-card"
+							type="button"
+							data-lightbox-src="screenshots/home-light.png"
+							data-lightbox-title="Home Feed — Crisp Paper Light Theme"
+						>
+							<div class="shot-thumb">
+								<img src="screenshots/home-light.png" alt="Home feed in Light theme" loading="lazy" />
+							</div>
+							<div class="shot-meta">
+								<div class="shot-title">Instant Dark &amp; Light Themes</div>
+								<div class="shot-sub">
+									Choose System, Midnight Slate Dark, or warm off-white Light — loads immediately with no white flash.
+								</div>
+							</div>
+						</button>
+
+						<button
+							class="shot-card"
+							type="button"
+							data-lightbox-src="screenshots/shorts-dark.png"
+							data-lightbox-title="Shorts Filmstrip &amp; Scrubbing Bar"
+						>
+							<div class="shot-thumb">
+								<img src="screenshots/shorts-dark.png" alt="Shorts filmstrip view" loading="lazy" />
+							</div>
+							<div class="shot-meta">
+								<div class="shot-title">Desktop Shorts Filmstrip</div>
+								<div class="shot-sub">
+									Scrub through Shorts freely, pick video quality, toggle Loop or Auto-Next, and read comments
+									side-by-side.
+								</div>
+							</div>
+						</button>
+
+						<button
+							class="shot-card"
+							type="button"
+							data-lightbox-src="screenshots/playlist-dark.png"
+							data-lightbox-title="Playlists — Sort, Filter, Drag-to-Reorder &amp; Watch Later Tools"
+						>
+							<div class="shot-thumb">
+								<img src="screenshots/playlist-dark.png" alt="Playlist management view" loading="lazy" />
+							</div>
+							<div class="shot-meta">
+								<div class="shot-title">Smarter Playlists &amp; Subscriptions</div>
+								<div class="shot-sub">
+									Sort and filter any playlist, drag to reorder your own, clear watched videos from Watch Later, and
+									manage all channel notifications in one view.
+								</div>
+							</div>
+						</button>
+					</div>
+
+					<div class="grid-3" style="margin-top: 16px">
+						<div class="card">
+							<h3>Miniplayer &amp; Live Queue</h3>
+							<p>
+								Keep watching in a floating corner player while browsing other pages, and build a drag-to-reorder play
+								queue from any video card.
+							</p>
+						</div>
+						<div class="card">
+							<h3>1-Click Return to Default YouTube</h3>
+							<p>
+								Click the Aperture toolbar icon anytime to switch the current tab back to default YouTube. Account,
+								upload, and live-chat pages stay on default YouTube automatically.
+							</p>
+						</div>
+						<div class="card">
+							<h3>Settings That Stay Out of the Way</h3>
+							<p>
+								Control autoplay, default quality, miniplayer behavior, subtitle appearance, and every keyboard shortcut
+								from one clean dialog.
+								<button
+									type="button"
+									class="btn btn-surface btn-sm"
+									style="margin-top: 10px"
+									data-lightbox-src="screenshots/settings-light.png"
+									data-lightbox-title="Aperture Settings Dialog"
+								>
+									Preview Settings
+								</button>
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- SPEED & POLYMER EXPLANATION -->
+			<section class="section" id="speed">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">Why It's Faster</span>
+							<h2>What Is Polymer — And Why Blocking It Matters</h2>
+							<p class="section-desc">
+								Default YouTube is built on <strong>Polymer</strong>, an older heavyweight web framework that forces
+								your browser to download and run over <strong>17 MB</strong> of interface code in every tab. Aperture
+								stops Polymer from loading and renders a tiny, modern interface instead — cutting page weight and memory
+								dramatically.
+							</p>
+						</div>
+					</div>
+
+					<div class="grid-2">
+						<div class="bar-card">
+							<h3>Interface Size Loaded per Video Page</h3>
+							<div class="bar-row">
+								<div class="bar-label-row">
+									<span><strong>YouTube</strong> (default Polymer interface)</span>
+									<strong>17.0 MB</strong>
+								</div>
+								<div class="bar-track"><div class="bar-fill bar-fill-stock" style="width: 100%"></div></div>
+							</div>
+							<div class="bar-row">
+								<div class="bar-label-row">
+									<span><strong>Aperture</strong> (lightweight desktop interface)</span>
+									<strong>3.8 MB (−77%)</strong>
+								</div>
+								<div class="bar-track"><div class="bar-fill bar-fill-ap" style="width: 22.6%"></div></div>
+							</div>
+						</div>
+
+						<div class="bar-card">
+							<h3>Memory Used Across 5 Open YouTube Tabs</h3>
+							<div class="bar-row">
+								<div class="bar-label-row">
+									<span><strong>YouTube</strong> (same 5 tabs open together)</span>
+									<strong>534 MB</strong>
+								</div>
+								<div class="bar-track"><div class="bar-fill bar-fill-stock" style="width: 100%"></div></div>
+							</div>
+							<div class="bar-row">
+								<div class="bar-label-row">
+									<span><strong>Aperture</strong> (Home, Video, Shorts, Search, Channel)</span>
+									<strong>189 MB (−65%)</strong>
+								</div>
+								<div class="bar-track"><div class="bar-fill bar-fill-ap" style="width: 35.4%"></div></div>
+							</div>
+						</div>
+					</div>
+
+					<div style="margin-top: 16px">
+						<details>
+							<summary>See full page-by-page comparison &amp; test setup</summary>
+							<div class="details-body">
+								<p style="margin: 0 0 14px">
+									Each number is the median of 3 live runs comparing Aperture v0.19.1 against default YouTube on the
+									exact same pages (Linux, Ryzen 9 7950X3D, 64 GB RAM, Brave 159, Dec 31, 2026). Video stream data is
+									excluded so video quality doesn't skew page measurements.
+								</p>
+
+								<div class="bench-grid">
+									<div class="bench-box">
+										<div class="bench-box-head">
+											<h4>How Fast Pages Open</h4>
+											<p>Time until videos and page content appear on screen</p>
+										</div>
+										<table>
+											<thead>
+												<tr>
+													<th>Page</th>
+													<th class="num">YouTube</th>
+													<th class="num">Aperture</th>
+													<th class="num">Faster</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Home</strong></td>
+													<td class="num yt-val">1.04 s</td>
+													<td class="num ap-val">0.67 s</td>
+													<td class="num"><span class="delta-good">35% faster</span></td>
+												</tr>
+												<tr>
+													<td><strong>Video Page</strong></td>
+													<td class="num yt-val">4.96 s</td>
+													<td class="num ap-val">1.21 s</td>
+													<td class="num"><span class="delta-good">4.1× faster</span></td>
+												</tr>
+												<tr>
+													<td><strong>Search</strong></td>
+													<td class="num yt-val">1.43 s</td>
+													<td class="num ap-val">1.02 s</td>
+													<td class="num"><span class="delta-good">29% faster</span></td>
+												</tr>
+												<tr>
+													<td><strong>Channel</strong></td>
+													<td class="num yt-val">2.99 s</td>
+													<td class="num ap-val">1.28 s</td>
+													<td class="num"><span class="delta-good">2.3× faster</span></td>
+												</tr>
+												<tr>
+													<td><strong>Search → Video</strong></td>
+													<td class="num yt-val">2.16 s</td>
+													<td class="num ap-val">0.89 s</td>
+													<td class="num"><span class="delta-good">2.4× faster</span></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<div class="bench-box">
+										<div class="bench-box-head">
+											<h4>Memory Used per Tab</h4>
+											<p>Browser memory consumed while the page is open</p>
+										</div>
+										<table>
+											<thead>
+												<tr>
+													<th>Page</th>
+													<th class="num">YouTube</th>
+													<th class="num">Aperture</th>
+													<th class="num">Saved</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Home</strong></td>
+													<td class="num yt-val">99 MB</td>
+													<td class="num ap-val">31 MB</td>
+													<td class="num"><span class="delta-good">−68%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Video Page</strong></td>
+													<td class="num yt-val">113 MB</td>
+													<td class="num ap-val">51 MB</td>
+													<td class="num"><span class="delta-good">−55%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Shorts</strong></td>
+													<td class="num yt-val">107 MB</td>
+													<td class="num ap-val">46 MB</td>
+													<td class="num"><span class="delta-good">−57%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Search</strong></td>
+													<td class="num yt-val">76 MB</td>
+													<td class="num ap-val">30 MB</td>
+													<td class="num"><span class="delta-good">−60%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Channel</strong></td>
+													<td class="num yt-val">92 MB</td>
+													<td class="num ap-val">40 MB</td>
+													<td class="num"><span class="delta-good">−57%</span></td>
+												</tr>
+												<tr>
+													<td><strong>5 Tabs Together</strong></td>
+													<td class="num yt-val">534 MB</td>
+													<td class="num ap-val">189 MB</td>
+													<td class="num"><span class="delta-good">−65%</span></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<div class="bench-box">
+										<div class="bench-box-head">
+											<h4>Interface Size Loaded</h4>
+											<p>Total unpacked interface files your browser must process</p>
+										</div>
+										<table>
+											<thead>
+												<tr>
+													<th>Page</th>
+													<th class="num">YouTube</th>
+													<th class="num">Aperture</th>
+													<th class="num">Lighter</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Home</strong></td>
+													<td class="num yt-val">16.6 MB</td>
+													<td class="num ap-val">3.4 MB</td>
+													<td class="num"><span class="delta-good">−80%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Video Page</strong></td>
+													<td class="num yt-val">17.0 MB</td>
+													<td class="num ap-val">3.8 MB</td>
+													<td class="num"><span class="delta-good">−77%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Shorts</strong></td>
+													<td class="num yt-val">16.7 MB</td>
+													<td class="num ap-val">3.5 MB</td>
+													<td class="num"><span class="delta-good">−79%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Search</strong></td>
+													<td class="num yt-val">13.2 MB</td>
+													<td class="num ap-val">3.4 MB</td>
+													<td class="num"><span class="delta-good">−74%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Channel</strong></td>
+													<td class="num yt-val">16.8 MB</td>
+													<td class="num ap-val">3.4 MB</td>
+													<td class="num"><span class="delta-good">−80%</span></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<div class="bench-box">
+										<div class="bench-box-head">
+											<h4>Page Elements Drawn</h4>
+											<p>Total UI blocks the browser has to lay out and keep updated</p>
+										</div>
+										<table>
+											<thead>
+												<tr>
+													<th>Page</th>
+													<th class="num">YouTube</th>
+													<th class="num">Aperture</th>
+													<th class="num">Fewer</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Home</strong></td>
+													<td class="num yt-val">5,114</td>
+													<td class="num ap-val">1,170</td>
+													<td class="num"><span class="delta-good">−77%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Video Page</strong></td>
+													<td class="num yt-val">5,440</td>
+													<td class="num ap-val">1,570</td>
+													<td class="num"><span class="delta-good">−71%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Shorts</strong></td>
+													<td class="num yt-val">4,071</td>
+													<td class="num ap-val">1,602</td>
+													<td class="num"><span class="delta-good">−61%</span></td>
+												</tr>
+												<tr>
+													<td><strong>Search</strong></td>
+													<td class="num yt-val">3,461</td>
+													<td class="num ap-val">908</td>
+													<td class="num"><span class="delta-good">−74%</span></td>
+												</tr>
+												<tr>
+													<td><strong>5 Tabs Together</strong></td>
+													<td class="num yt-val">26,862</td>
+													<td class="num ap-val">9,450</td>
+													<td class="num"><span class="delta-good">−65%</span></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+
+								<p style="margin: 12px 0 0; font-size: 12.5px; color: var(--ap-text-3)">
+									Even counting Aperture's own 0.86 MB local extension files (loaded from disk with zero network
+									transfer), video-page interface size drops 72% (4.7 MB vs. 17.0 MB).
+								</p>
+							</div>
+						</details>
+					</div>
+				</div>
+			</section>
+
+			<!-- SHORTCUTS -->
+			<section class="section" id="shortcuts">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">Keyboard Controls</span>
+							<h2>Familiar Shortcuts, Fully Customizable</h2>
+							<p class="section-desc">
+								Every playback, navigation, and Shorts shortcut can be viewed or remapped anytime by pressing
+								<strong>Ctrl + K</strong> on YouTube.
+							</p>
+						</div>
+					</div>
+
+					<div class="grid-2">
+						<div class="table-wrap">
+							<table>
+								<thead>
+									<tr>
+										<th>Playback</th>
+										<th class="num">Key</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>Play / Pause (hold for temporary 2× speed)</td>
+										<td class="num">
+											<span class="key-group"><span class="key">Space</span> / <span class="key">K</span></span>
+										</td>
+									</tr>
+									<tr>
+										<td>Jump back / forward 10 seconds</td>
+										<td class="num">
+											<span class="key-group"><span class="key">J</span> / <span class="key">L</span></span>
+										</td>
+									</tr>
+									<tr>
+										<td>Jump back / forward 5 seconds</td>
+										<td class="num">
+											<span class="key-group"><span class="key">←</span> / <span class="key">→</span></span>
+										</td>
+									</tr>
+									<tr>
+										<td>Previous / Next chapter</td>
+										<td class="num">
+											<span class="key-group"
+												><span class="key">Ctrl</span>+<span class="key">←</span> / <span class="key">→</span></span
+											>
+										</td>
+									</tr>
+									<tr>
+										<td>Speed slower / faster · Frame step (paused)</td>
+										<td class="num">
+											<span class="key-group"
+												><span class="key">&lt;</span> <span class="key">&gt;</span> · <span class="key">,</span>
+												<span class="key">.</span></span
+											>
+										</td>
+									</tr>
+									<tr>
+										<td>Volume · Mute · Captions</td>
+										<td class="num">
+											<span class="key-group"
+												><span class="key">↑</span> <span class="key">↓</span> · <span class="key">M</span> ·
+												<span class="key">C</span></span
+											>
+										</td>
+									</tr>
+									<tr>
+										<td>Fullscreen · Theater mode</td>
+										<td class="num">
+											<span class="key-group"
+												><span class="key">F</span> · <span class="key">T</span> / <span class="key">]</span></span
+											>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+
+						<div class="table-wrap">
+							<table>
+								<thead>
+									<tr>
+										<th>Navigation &amp; Interface</th>
+										<th class="num">Key</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>Focus search bar</td>
+										<td class="num">
+											<span class="key-group"
+												><span class="key">Ctrl</span>+<span class="key">S</span> / <span class="key">/</span></span
+											>
+										</td>
+									</tr>
+									<tr>
+										<td>Open &amp; customize all shortcuts</td>
+										<td class="num">
+											<span class="key-group"><span class="key">Ctrl</span>+<span class="key">K</span></span>
+										</td>
+									</tr>
+									<tr>
+										<td>Toggle floating Miniplayer</td>
+										<td class="num"><span class="key">I</span></td>
+									</tr>
+									<tr>
+										<td>Cycle theme (System / Dark / Light)</td>
+										<td class="num">
+											<span class="key-group"><span class="key">Shift</span>+<span class="key">T</span></span>
+										</td>
+									</tr>
+									<tr>
+										<td>Previous / Next video in Queue or Playlist</td>
+										<td class="num">
+											<span class="key-group"
+												><span class="key">Shift</span>+<span class="key">P</span> / <span class="key">N</span></span
+											>
+										</td>
+									</tr>
+									<tr>
+										<td>Shorts: next/prev video · toggle comments</td>
+										<td class="num">
+											<span class="key-group"><span class="key">←</span> <span class="key">→</span> · <span class="key">E</span></span>
+										</td>
+									</tr>
+									<tr>
+										<td>Close any dialog or popover</td>
+										<td class="num"><span class="key">Esc</span></td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- OPTIONAL DOWNLOAD COMPANION -->
+			<section class="section" id="downloads">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">Optional Add-On</span>
+							<h2>Save Videos Locally with Download Companion</h2>
+							<p class="section-desc">
+								Aperture works completely standalone. If you also want to save YouTube videos, audio tracks, or subtitles
+								to your computer from the <strong>Download</strong> button, install our tiny (~750 KB) companion tool. It
+								hands downloads straight to your own local copy of <strong>yt-dlp</strong> and <strong>FFmpeg</strong> —
+								no converter websites, no open network ports, and nothing running in the background.
+							</p>
+						</div>
+						<div class="companion-meta">
+							<span class="ver-pill">Companion v0.1.2</span>
+							<a class="btn btn-surface btn-sm" href="changelog.html#companion">Changelog</a>
+							<a
+								class="btn btn-surface btn-sm"
+								href="https://github.com/6h4n3m/Aperture-YT/releases/latest/download/SHA256SUMS.txt"
+								target="_blank"
+								rel="noopener"
+							>
+								SHA-256
+							</a>
+						</div>
+					</div>
+
+					<div class="companion-grid">
+						<div class="card">
+							<h3>Download for Your System</h3>
+							<div class="dl-list">
+								<a
+									class="dl-btn"
+									href="https://github.com/6h4n3m/Aperture-YT/releases/latest/download/aperture-companion-windows-amd64.zip"
+								>
+									Windows <span>x64</span>
+								</a>
+								<a
+									class="dl-btn"
+									href="https://github.com/6h4n3m/Aperture-YT/releases/latest/download/aperture-companion-macos-arm64.tar.gz"
+								>
+									macOS <span>Apple Silicon</span>
+								</a>
+								<a
+									class="dl-btn"
+									href="https://github.com/6h4n3m/Aperture-YT/releases/latest/download/aperture-companion-macos-amd64.tar.gz"
+								>
+									macOS <span>Intel</span>
+								</a>
+								<a
+									class="dl-btn"
+									href="https://github.com/6h4n3m/Aperture-YT/releases/latest/download/aperture-companion-linux-amd64.tar.gz"
+								>
+									Linux <span>x64</span>
+								</a>
+								<a
+									class="dl-btn"
+									href="https://github.com/6h4n3m/Aperture-YT/releases/latest/download/aperture-companion-linux-arm64.tar.gz"
+								>
+									Linux <span>ARM64</span>
+								</a>
+							</div>
+
+							<div class="prereq-inline">
+								<span>Requires <strong>yt-dlp</strong> &amp; <strong>FFmpeg</strong> installed on your computer:</span>
+								<div class="prereq-links">
+									<a
+										class="btn btn-surface btn-sm"
+										href="https://github.com/yt-dlp/yt-dlp#installation"
+										target="_blank"
+										rel="noopener"
+									>
+										Install yt-dlp ↗
+									</a>
+									<a
+										class="btn btn-surface btn-sm"
+										href="https://ffmpeg.org/download.html"
+										target="_blank"
+										rel="noopener"
+									>
+										Install FFmpeg ↗
+									</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="card">
+							<h3>Quick 3-Step Setup</h3>
+							<div class="step-list">
+								<div class="step-item">
+									<span class="step-num">1</span><strong>Allow access:</strong> Click <strong>Download</strong> on any
+									video in Aperture, open <strong>Companion Setup</strong>, and click
+									<strong>Grant Companion Access</strong>.
+								</div>
+								<div class="step-item">
+									<span class="step-num">2</span><strong>Extract to a permanent folder &amp; register once:</strong>
+									<div class="code-block">
+										<button class="copy-btn" type="button" data-copy-target="cmd-unix">Copy</button>
+										<pre id="cmd-unix"># Linux / macOS
+chmod +x aperture-companion && ./aperture-companion install</pre>
+									</div>
+									<div class="code-block">
+										<button class="copy-btn" type="button" data-copy-target="cmd-win">Copy</button>
+										<pre id="cmd-win"># Windows PowerShell
+.\aperture-companion.exe install</pre>
+									</div>
+								</div>
+								<div class="step-item">
+									<span class="step-num">3</span><strong>Verify:</strong> Return to <strong>Companion Setup</strong> and
+									click <strong>Check Connection</strong>. Chrome, Brave, and Edge users can copy the command with their
+									extension ID right from that page.
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- PRIVACY & FAQ -->
+			<section class="section" id="privacy">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">Privacy &amp; Permissions</span>
+							<h2>Zero Tracking. Minimal Permissions.</h2>
+							<p class="section-desc">
+								Aperture collects no personal data, sends zero analytics, and never talks to any third-party server —
+								everything stays between your browser and YouTube.
+							</p>
+						</div>
+					</div>
+
+					<div class="grid-2">
+						<div class="card">
+							<div class="card-head-row">
+								<h3>Block Heavy YouTube Scripts</h3>
+								<span class="perm-tag">declarativeNetRequest</span>
+							</div>
+							<p>
+								Prevents YouTube's slow Polymer scripts from loading on <code>www.youtube.com</code>, and lets you
+								bypass cleanly anytime with the toolbar button.
+							</p>
+						</div>
+
+						<div class="card">
+							<div class="card-head-row">
+								<h3>Save Your Preferences</h3>
+								<span class="perm-tag">storage</span>
+							</div>
+							<p>
+								Remembers your chosen theme, playback settings, caption look, custom shortcuts, and current play queue
+								locally in your browser.
+							</p>
+						</div>
+
+						<div class="card">
+							<div class="card-head-row">
+								<h3>Run Only on YouTube</h3>
+								<span class="perm-tag">www.youtube.com</span>
+							</div>
+							<p>
+								Strictly limited to <code>www.youtube.com</code> so Aperture can draw its interface and use your
+								existing YouTube session — never touches any other site.
+							</p>
+						</div>
+
+						<div class="card">
+							<div class="card-head-row">
+								<h3>Local Downloads <span class="opt-label">Optional</span></h3>
+								<span class="perm-tag">nativeMessaging</span>
+							</div>
+							<p>
+								Never asked on install. Only requested if you explicitly enable the optional Download Companion to hand
+								downloads to your local <code>yt-dlp</code> and <code>FFmpeg</code>.
+							</p>
+						</div>
+					</div>
+
+					<div style="margin-top: 20px">
+						<details>
+							<summary>Does Aperture work with YouTube Premium, playlists, likes, and history?</summary>
+							<div class="details-body">
+								Yes. Aperture uses your existing logged-in browser session and native YouTube playback under its custom
+								player controls, so Premium high-bitrate streams, likes, subscriptions, playlists, and watch history all
+								work as expected.
+							</div>
+						</details>
+
+						<details>
+							<summary>What if I need default YouTube for a specific page?</summary>
+							<div class="details-body">
+								Click the <strong>Aperture toolbar icon</strong> to switch that tab to default YouTube immediately (and
+								click again to come back). Account settings, YouTube Studio, embeds, and live chat always open in
+								default YouTube automatically.
+							</div>
+						</details>
+
+						<details>
+							<summary>Do I have to install the Download Companion?</summary>
+							<div class="details-body">
+								Not at all. Every browsing, playback, Shorts, playlist, and theme feature works out of the box without
+								installing anything else.
+							</div>
+						</details>
+
+						<details>
+							<summary>Where can I report a bug or request a feature?</summary>
+							<div class="details-body">
+								Open a ticket on
+								<a href="https://github.com/6h4n3m/Aperture-YT/issues" target="_blank" rel="noopener">GitHub Issues</a>
+								with your browser version and the page where you saw the issue.
+							</div>
+						</details>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<div class="container footer-inner">
+				<div>Copyright &copy; 2026 Ahmed Ghanem. All Rights Reserved.</div>
+				<div class="footer-links">
+					<a href="changelog.html">Changelog</a>
+					<a href="https://github.com/6h4n3m/Aperture-YT" target="_blank" rel="noopener">GitHub</a>
+					<a href="https://github.com/6h4n3m/Aperture-YT/releases/latest" target="_blank" rel="noopener"
+						>Companion Releases</a
+					>
+					<a href="https://github.com/6h4n3m/Aperture-YT/issues" target="_blank" rel="noopener">Report an Issue</a>
+					<a href="https://github.com/6h4n3m/Aperture-YT/blob/master/EULA.md" target="_blank" rel="noopener">EULA</a>
+				</div>
+			</div>
+		</footer>
+
+		<!-- Lightbox -->
+		<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Screenshot viewer">
+			<div class="lightbox-inner">
+				<img id="lightbox-img" alt="" />
+				<div class="lightbox-bar">
+					<span id="lightbox-caption"></span>
+					<div class="lightbox-controls">
+						<button class="lightbox-btn" id="lightbox-prev" type="button">← Previous</button>
+						<button class="lightbox-btn" id="lightbox-next" type="button">Next →</button>
+						<button class="lightbox-btn" id="lightbox-close" type="button">Close</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="site.js"></script>
+	</body>
+</html>

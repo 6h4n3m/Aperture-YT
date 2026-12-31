@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="ap-bg" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222733"/>
+      <stop offset="52%" stop-color="#14171f"/>
+      <stop offset="100%" stop-color="#0a0c10"/>
+    </linearGradient>
+
+    <linearGradient id="ap-rim" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <radialGradient id="ap-glow" cx="76" cy="48" r="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e5484d" stop-opacity="0.28"/>
+      <stop offset="58%" stop-color="#e5484d" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#e5484d" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="ap-blade-a" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafe"/>
+      <stop offset="100%" stop-color="#c4ccd9"/>
+    </linearGradient>
+    <linearGradient id="ap-blade-b" x1="108" y1="20" x2="20" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e5eaf2"/>
+      <stop offset="100%" stop-color="#adb7c9"/>
+    </linearGradient>
+
+    <linearGradient id="ap-crimson" x1="64" y1="18" x2="108" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff745c"/>
+      <stop offset="55%" stop-color="#e5484d"/>
+      <stop offset="100%" stop-color="#c93037"/>
+    </linearGradient>
+
+    <radialGradient id="ap-core" cx="59" cy="57" r="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2c3342"/>
+      <stop offset="68%" stop-color="#12151d"/>
+      <stop offset="100%" stop-color="#080a0e"/>
+    </radialGradient>
+
+    <mask id="ap-iris-mask">
+      <circle cx="64" cy="64" r="44.00" fill="#ffffff"/>
+      <polygon points="64.00,47.00 78.72,55.50 78.72,72.50 64.00,81.00 49.28,72.50 49.28,55.50" fill="#000000"/>
+      <line x1="64.00" y1="47.00" x2="114.55" y2="76.19" stroke="#000000" stroke-width="4.00" stroke-linecap="butt"/>
+      <line x1="78.72" y1="55.50" x2="78.72" y2="113.87" stroke="#000000" stroke-width="4.00" stroke-linecap="butt"/>
+      <line x1="78.72" y1="72.50" x2="28.17" y2="101.69" stroke="#000000" stroke-width="4.00" stroke-linecap="butt"/>
+      <line x1="64.00" y1="81.00" x2="13.45" y2="51.81" stroke="#000000" stroke-width="4.00" stroke-linecap="butt"/>
+      <line x1="49.28" y1="72.50" x2="49.28" y2="14.13" stroke="#000000" stroke-width="4.00" stroke-linecap="butt"/>
+      <line x1="49.28" y1="55.50" x2="99.83" y2="26.31" stroke="#000000" stroke-width="4.00" stroke-linecap="butt"/>
+    </mask>
+
+    <filter id="ap-shadow" x="10" y="12" width="108" height="108" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+
+  <!-- Machined Obsidian Squircle -->
+  <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#ap-bg)"/>
+  <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#ap-glow)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="28.5" stroke="url(#ap-rim)" stroke-width="3"/>
+
+  <!-- Subtle outer lens barrel ring -->
+  <circle cx="64" cy="64" r="49" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.5"/>
+
+  <!-- 6-Blade Geometric Camera Aperture Iris -->
+  <g filter="url(#ap-shadow)">
+    <circle cx="64" cy="64" r="19" fill="url(#ap-core)"/>
+
+    <g mask="url(#ap-iris-mask)">
+      <path d="M 78.72 55.50 L 107.27 71.98 A 44.00 44.00 0 0 1 78.72 105.46 Z" fill="url(#ap-blade-b)"/>
+      <path d="M 78.72 72.50 L 78.72 105.46 A 44.00 44.00 0 0 1 35.45 97.48 Z" fill="url(#ap-blade-a)"/>
+      <path d="M 64.00 81.00 L 35.45 97.48 A 44.00 44.00 0 0 1 20.73 56.02 Z" fill="url(#ap-blade-b)"/>
+      <path d="M 49.28 72.50 L 20.73 56.02 A 44.00 44.00 0 0 1 49.28 22.54 Z" fill="url(#ap-blade-a)"/>
+      <path d="M 49.28 55.50 L 49.28 22.54 A 44.00 44.00 0 0 1 92.55 30.52 Z" fill="url(#ap-blade-b)"/>
+      <path d="M 64.00 47.00 L 92.55 30.52 A 44.00 44.00 0 0 1 107.27 71.98 Z" fill="url(#ap-crimson)"/>
+    </g>
+
+    <!-- Crisp optical reflection + crimson inner lens ring -->
+    <circle cx="59.5" cy="59.5" r="4.2" fill="#ffffff" fill-opacity="0.18"/>
+    <circle cx="64" cy="64" r="7.5" stroke="#e5484d" stroke-opacity="0.82" stroke-width="1.9"/>
+  </g>
+</svg>
