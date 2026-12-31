@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Privacy Policy — Aperture</title>
+		<meta
+			name="description"
+			content="Privacy Policy for the Aperture browser extension. Zero data collection, zero analytics, zero third-party servers."
+		/>
+		<link rel="icon" type="image/svg+xml" href="assets/aperture.svg" />
+		<link rel="icon" type="image/png" sizes="32x32" href="assets/icon32.png" />
+		<script>
+			(function () {
+				try {
+					var m = localStorage.getItem('aperture-docs-theme') || 'system';
+					var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+					document.documentElement.dataset.theme = m === 'system' ? (light ? 'light' : 'dark') : m;
+					if (/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) {
+						document.documentElement.dataset.os = 'mac';
+					}
+				} catch (e) {}
+			})();
+		</script>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="brand" href="index.html">
+					<img src="assets/aperture.svg" alt="Aperture logo" />
+					<span>Aperture</span>
+				</a>
+				<nav class="nav" aria-label="Primary sections">
+					<a href="index.html#features">Features</a>
+					<a href="index.html#speed">Speed</a>
+					<a href="index.html#shortcuts">Shortcuts</a>
+					<a href="index.html#downloads">Downloads</a>
+					<a href="index.html#privacy">Privacy &amp; FAQ</a>
+					<a href="changelog.html">Changelog</a>
+				</nav>
+				<div class="topbar-actions">
+					<button class="theme-btn" id="theme-toggle" type="button" aria-label="Cycle site theme">
+						<span aria-hidden="true">◐</span>
+						<span id="theme-label">System</span>
+					</button>
+					<a
+						class="btn btn-surface btn-sm"
+						href="https://github.com/6h4n3m/Aperture-YT/issues"
+						target="_blank"
+						rel="noopener"
+					>
+						Support
+					</a>
+				</div>
+			</div>
+		</header>
+
+		<main>
+			<section class="hero" style="padding-bottom: 32px">
+				<div class="container">
+					<span class="eyebrow">Privacy Policy</span>
+					<h1>Zero Data Collection.</h1>
+					<p class="lead">
+						Effective December 31, 2026. <strong>Aperture</strong> is designed to work completely inside your browser
+						with zero analytics, zero telemetry, and zero third-party servers.
+					</p>
+				</div>
+			</section>
+
+			<section class="section">
+				<div class="container">
+					<div class="grid-2">
+						<div class="card">
+							<h3>1. Data We Collect</h3>
+							<p>
+								<strong>None.</strong> Aperture does not collect, log, store remotely, sell, or share any personal
+								information, browsing history, search queries, watch history, Google account details, cookies, or usage
+								telemetry.
+							</p>
+						</div>
+
+						<div class="card">
+							<h3>2. Network Communication</h3>
+							<p>
+								Aperture communicates strictly between your browser and <code>https://www.youtube.com</code> using your
+								existing YouTube session. It never sends requests to any developer-operated server, analytics service,
+								or advertising network.
+							</p>
+						</div>
+
+						<div class="card">
+							<h3>3. Local Browser Storage</h3>
+							<p>
+								Your extension preferences (theme, playback settings, caption styling, and custom keyboard shortcuts)
+								are stored using your browser's built-in <code>storage.sync</code> API, and your local play queue and UI
+								state are stored in <code>storage.local</code>. This data never leaves your browser profile (or your
+								browser's own encrypted sync, if enabled by you).
+							</p>
+						</div>
+
+						<div class="card">
+							<h3>4. Permissions Scope</h3>
+							<p>
+								Host access is restricted exclusively to <code>https://www.youtube.com/*</code>. Aperture never reads or
+								modifies any other website. Optional native messaging (available only in Firefox and self-hosted builds
+								when explicitly enabled by you) communicates strictly over local <code>stdin</code>/<code>stdout</code>
+								with your local companion binary and opens no network ports.
+							</p>
+						</div>
+					</div>
+
+					<div class="card" style="margin-top: 16px">
+						<h3>5. Contact &amp; Updates</h3>
+						<p>
+							If you have privacy questions or concerns, please open an issue at
+							<a href="https://github.com/6h4n3m/Aperture-YT/issues" target="_blank" rel="noopener"
+								>github.com/6h4n3m/Aperture-YT/issues</a
+							>. Any future updates to this policy will be posted on this page with an updated effective date.
+						</p>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<div class="container footer-inner">
+				<div>Copyright &copy; 2026 Ahmed Ghanem. All Rights Reserved.</div>
+				<div class="footer-links">
+					<a href="index.html">Home</a>
+					<a href="changelog.html">Changelog</a>
+					<a href="privacy.html">Privacy Policy</a>
+					<a href="https://github.com/6h4n3m/Aperture-YT/issues" target="_blank" rel="noopener">Report an Issue</a>
+					<a href="https://github.com/6h4n3m/Aperture-YT/blob/master/EULA.md" target="_blank" rel="noopener">EULA</a>
+				</div>
+			</div>
+		</footer>
+
+		<script src="site.js"></script>
+	</body>
+</html>
